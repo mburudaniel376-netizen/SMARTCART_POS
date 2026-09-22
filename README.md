@@ -1,67 +1,47 @@
 # SMARTCART POS & Retail Automation Project 🛒📊
 
-SMARTCART POS is a practical full-stack desktop application designed to automate sales management and inventory control in retail environments. This system aims to eliminate manual bookkeeping errors, reduce data entry latency, and introduce real-time stock-tracking mechanics.
+SMARTCART POS is a web-based full-stack Point-of-Sale application designed to automate retail checkout processes, manage user permissions, and ensure real-time inventory precision.
 
 ---
 
-## 🚀 Key Practical Engineering Highlights
+## 🚀 Technical Highlights & Implementation
 
-*   **Relational Database Engine:** Built utilizing **MySQL via XAMPP Control Panel** to orchestrate real-time inventory updates and persist transaction logs securely.
-*   **Virtual Barcode Input Simulation:** Integrated a custom simulation wrapper that mimics immediate physical hardware inputs. It instantly captures product codes, mapping them against pricing structures without mechanical hardware constraints.
-*   **Structured Logic Flow:** Engineered precise control loops and conditional matrices to handle subtotal adjustments, process variable discount rules, and log dynamic stock deductions concurrently.
-*   **Source Management:** Maintained under structured **Git** version management to separate functional updates, optimize component modules, and track staging updates transparently.
-
----
-
-## 🛠️ Built Architecture
-
-*   **Programming Logic:** Java / C#
-*   **Back-End Management:** MySQL Server managed via XAMPP Tool
-*   **Markup & Layouts:** Styled interface matrices
-*   **Version Distribution:** Git / GitHub Desktop
+*   **Secure Session Architecture:** Implemented complete user authentication mechanics (`login.php`, `authenticate.php`, `check_auth.php`) to handle role-based workspace validation.
+*   **Relational Database Engine:** Utilizing **MySQL managed via XAMPP Control Panel** with automated installation scripts (`setup_database.php`) and clean server configurations (`config.php`).
+*   **Transaction Processing Logic:** Engineered algorithmic loops in `new_sale.php` and `inventory.php` to calculate subtotals, handle deductions, and update records simultaneously.
+*   **Performance Monitoring:** Built dedicated logging modules (`reports.php`) to provide small businesses with clear transaction summaries and inventory insights.
 
 ---
 
-## 📂 System Mechanics & Repository Blueprint
-
-Below is an architectural breakdown of how files are grouped inside the platform engine:
-
-```text
-├── config/              # Database connection scripts & XAMPP port initializations
-├── database/            # Structured SQL schemas (.sql files) and initial item catalogs
-├── src/
-│   ├── controller/      # Action controllers handling button behaviors and interface triggers
-│   ├── models/          # Core OOP classes (Product, Sale, Stock Transactions)
-│   ├── scanner/         # Virtual barcode hardware simulation script matrix
-│   └── views/           # UI window assemblies and checkout panel layers
-└── README.md            # Project technical blueprints
-```
+## 🛠️ Tech Toolbelt
+- **Languages:** PHP, HTML5, CSS3 (Object-Oriented Web Architecture)
+- **Database Engine:** MySQL Server managed via XAMPP Environment
+- **Styling Architecture:** Custom CSS Sheets (`style.css`)
+- **Version Control:** Git / GitHub Distributed Hub
 
 ---
 
-## 💻 Setup & Installation Guide
+## 💻 Local Workspace Deployment Guide
 
-To review and initialize the system locally, ensure you have **XAMPP Control Panel** installed:
+To deploy and review the platform configuration locally, follow these steps:
 
-1.  **Clone the Architecture:**
+1.  **Clone the Repository:**
     ```bash
-    git clone https://github.com
-    cd SMARTCART_POS
+    git clone https://github.com/mburudaniel376-netizen/SMARTCART_POS.git
     ```
-2.  **Initialize Database Services:**
-    *   Open your XAMPP Control Panel.
-    *   Start the **Apache** web server and **MySQL** database server.
-    *   Navigate to your local browser directory at `http://localhost/phpmyadmin`.
-    *   Create a new database named `smartcart_db` and import the structured schema from the `/database/` directory.
-3.  **Compile & Run Build Drivers:**
-    *   Open the source project file directory in your preferred text editor environment (such as VS Code).
-    *   Compile the main application execution class (`Main.java` or equivalent app loader file).
+2.  **Move to XAMPP Server Directory:**
+    *   Cut and paste the `SMARTCART_POS` root folder inside your local XAMPP web server directory (usually `C:/xampp/htdocs/`).
+3.  **Boot Up Local Services:**
+    *   Open your **XAMPP Control Panel** and click **Start** for both the **Apache** and **MySQL** modules.
+4.  **Database Automation:**
+    *   Open your internet browser and visit: `http://localhost/SMARTCART_POS/setup_database.php` to automatically construct your relational schemas.
+5.  **Access the System Application:**
+    *   Navigate directly to: `http://localhost/SMARTCART_POS/login.php` to interact with the environment.
 
 ---
 
-## ✉️ Engineering Inquiries
-
+## ✉️ Contact Information
 Developed independently by **Daniel Mburu** as a practical application of full-stack data modeling workflows.
 
 *   **Primary Email:** mburudaniel376@gmail.com
-*   **GitHub Repository Hub:** [mburudaniel376-netizen](https://github.com)
+*   **GitHub Profile:** [mburudaniel376-netizen](https://github.com/mburudaniel376-netizen)
