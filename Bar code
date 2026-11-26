@@ -1,0 +1,21 @@
+Build a complete, clean barcode scanning and label generation module for a web-based Point of Sale (POS) system using HTML5, vanilla JavaScript, PHP, and MySQL (PDO). Use Kenyan Shillings (KES) for all currency formatting and pricing. Keep the code modular, minimal, and easy to integrate into an existing POS system.
+
+Requirements:
+Dual Input Barcode Scanner (Checkout):
+USB/Bluetooth Handheld Scanner: Listen for rapid keyboard input (keydown events) ending with Enter so cashiers can scan items without clicking an input box first. Do not interfere when typing into other text fields (such as customer name or discount).
+Webcam / Device Camera Scanner: Include a "Scan with Camera" toggle that opens a lightweight modal/view using html5-qrcode ([https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js](https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js)) to read EAN-13, UPC-A, and Code-128 barcodes, playing a short beep on a successful scan.
+Barcode Generator & Printable Labels (Inventory):
+In the "Add New Product" form, include an Auto-Generate Barcode button that creates a unique 12- or 13-digit numeric/EAN-style code (checking uniqueness against products.barcode), while also allowing manual entry or scanning an existing manufacturer barcode.
+Render a live barcode preview using JsBarcode ([https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.12.3/JsBarcode.all.min.js](https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.12.3/JsBarcode.all.min.js), Code-128 / EAN-13) showing the barcode graphic, product name, barcode number, and price formatted in KES (e.g., KES 1,250.00).
+Add a Print Label action that opens a clean print-ready label layout (@media print CSS sized for 50mm x 30mm thermal/adhesive labels) without printing the rest of the admin dashboard.
+Backend Endpoints (api/scan_barcode.php, api/generate_barcode.php, api/products.php):
+api/scan_barcode.php: Query products (id, barcode, name, price, stock_quantity) by barcode using prepared statements. Return { "status": "success", "product": { ... } } or clear error statuses (not_found, out_of_stock).
+api/generate_barcode.php: Generate a candidate barcode and verify in MySQL that it does not already exist in products.
+api/products.php: Handle saving a new product (validating unique barcode, name, price in KES, stock_quantity) and returning saved product details for label printing.
+POS Cart Integration (Frontend JS):
+On a valid scan, add the item to the JS cart array or increment its quantity (capped at stock_quantity), re-render the cart table, and recalculate subtotal/total formatted in KES (KES 0.00 using en-KE number formatting).
+Show non-intrusive toast alerts for errors (not_found, out_of_stock, duplicate barcode) and keep scanner input ready for the next item.
+Deliverables:
+SQL CREATE TABLE for products (price DECIMAL(10, 2) in KES, unique index on barcode, and 3 realistic sample rows priced in KES).
+api/scan_barcode.php, api/generate_barcode.php, and api/products.php.
+Frontend files (scanner.js, barcode-label.js, and minimal HTML/CSS snippets including @media print label styling).
